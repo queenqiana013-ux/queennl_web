@@ -1,0 +1,430 @@
+
+/* ==================================
+   QUEEN ACCOUNTING - MAIN STYLE
+================================== */
+
+/* Pengaturan dasar */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #f8f3f2;
+    color: #44363a;
+    line-height: 1.6;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 245px;
+    height: 100vh;
+    background-color: #704b59;
+    color: white;
+    position: fixed;
+    top: 0;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 28px 18px;
+}
+
+.brand {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.brand h2 {
+    font-size: 27px;
+    letter-spacing: 4px;
+}
+
+.brand p {
+    font-size: 12px;
+    color: #f0dce3;
+}
+
+.navigation {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.nav-link {
+    color: #f8e9ed;
+    text-decoration: none;
+    padding: 12px 15px;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background-color: #a9798a;
+    color: white;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    text-align: center;
+    color: #f0dce3;
+    font-size: 13px;
+}
+
+/* KONTEN UTAMA */
+.main-content {
+    margin-left: 245px;
+    padding: 30px;
+    min-height: 100vh;
+}
+
+/* HEADER */
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    gap: 20px;
+}
+
+.topbar h1 {
+    font-size: 28px;
+    color: #704b59;
+}
+
+.topbar p {
+    color: #897a7e;
+    font-size: 14px;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.user-info strong,
+.user-info small {
+    display: block;
+}
+
+.user-info small {
+    color: #897a7e;
+}
+
+.user-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background-color: #a9798a;
+    color: white;
+    display: grid;
+    place-items: center;
+    font-weight: bold;
+}
+
+/* KARTU RINGKASAN */
+.summary-section {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.summary-card {
+    background-color: white;
+    padding: 22px;
+    border-radius: 12px;
+    border-left: 5px solid #a9798a;
+    box-shadow: 0 3px 12px rgba(70, 40, 50, 0.06);
+}
+
+.summary-card p {
+    color: #897a7e;
+    font-size: 14px;
+}
+
+.summary-card h2 {
+    font-size: 23px;
+    color: #704b59;
+    margin: 8px 0;
+}
+
+.summary-card span {
+    font-size: 12px;
+    color: #a18e94;
+}
+
+/* KONTEN DAN TABEL */
+.content-card {
+    background-color: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(70, 40, 50, 0.06);
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.section-heading h2 {
+    color: #704b59;
+    font-size: 21px;
+}
+
+.section-heading p {
+    color: #897a7e;
+    font-size: 13px;
+}
+
+/* TOMBOL */
+button {
+    font-family: inherit;
+    cursor: pointer;
+    border: none;
+    border-radius: 7px;
+    padding: 10px 15px;
+    transition: 0.3s;
+}
+
+.btn-primary {
+    background-color: #704b59;
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: #563642;
+}
+
+.btn-secondary {
+    background-color: #e9e1e3;
+    color: #704b59;
+}
+
+.btn-secondary:hover {
+    background-color: #d9c9ce;
+}
+
+.btn-edit {
+    background-color: #e8d7c1;
+    color: #654a30;
+}
+
+.btn-delete {
+    background-color: #f5dada;
+    color: #a33e3e;
+}
+
+.btn-edit:hover,
+.btn-delete:hover {
+    opacity: 0.75;
+}
+
+/* FORM INPUT */
+.product-form {
+    background-color: #fbf7f7;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    border: 1px solid #eadde1;
+}
+
+.product-form[hidden] {
+    display: none;
+}
+
+.product-form h3 {
+    margin-bottom: 15px;
+    color: #704b59;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-group label,
+.table-tools label {
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.form-group input,
+.table-tools input {
+    padding: 11px;
+    border: 1px solid #ddcbd1;
+    border-radius: 7px;
+    outline: none;
+    width: 100%;
+}
+
+.form-group input:focus,
+.table-tools input:focus {
+    border-color: #a9798a;
+    box-shadow: 0 0 0 3px rgba(169, 121, 138, 0.12);
+}
+
+.form-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+/* PENCARIAN */
+.table-tools {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 18px;
+}
+
+.table-tools input {
+    max-width: 280px;
+}
+
+/* TABEL */
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 750px;
+}
+
+thead {
+    background-color: #704b59;
+    color: white;
+}
+
+th,
+td {
+    padding: 14px 12px;
+    text-align: left;
+    border-bottom: 1px solid #eee5e8;
+    font-size: 13px;
+}
+
+tbody tr:hover {
+    background-color: #fbf5f7;
+}
+
+/* STATUS PRODUK */
+.status {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.available {
+    background-color: #e1f2e5;
+    color: #327447;
+}
+
+.low-stock {
+    background-color: #fff0d5;
+    color: #9b6a1b;
+}
+
+/* TOMBOL AKSI */
+.action-buttons {
+    white-space: nowrap;
+}
+
+.action-buttons button {
+    margin-right: 3px;
+    padding: 7px 10px;
+    font-size: 11px;
+}
+
+/* FOOTER */
+.footer {
+    text-align: center;
+    padding: 25px;
+    color: #a18e94;
+    font-size: 12px;
+}
+
+/* RESPONSIVE TABLET */
+@media (max-width: 1024px) {
+    .summary-section {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .main-content {
+        padding: 22px;
+    }
+}
+
+/* RESPONSIVE HP */
+@media (max-width: 768px) {
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+    }
+
+    .brand {
+        margin-bottom: 20px;
+    }
+
+    .navigation {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .main-content {
+        margin-left: 0;
+        padding: 15px;
+    }
+
+    .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .summary-section {
+        grid-template-columns: 1fr;
+    }
+
+    .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .table-tools {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .table-tools input {
+        max-width: 100%;
+    }
+}
+
