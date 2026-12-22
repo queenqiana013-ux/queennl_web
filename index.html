@@ -1,214 +1,479 @@
-
+```html
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Queen Accounting - Sistem Informasi Penjualan, Persediaan, dan Akuntansi Tas">
-    <title>Queen Accounting | Dashboard</title>
-    <link rel="stylesheet" href="style.css">
+
+    <meta name="description" content="Final Project Queen Accounting">
+
+    <title>Queen Accounting | Final Project</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5eee6;
+            color: #594333;
+            line-height: 1.7;
+        }
+
+        /* HEADER */
+        .hero {
+            background: linear-gradient(135deg, #654735, #98745b);
+            padding: 65px 20px;
+            text-align: center;
+            color: #fff8ef;
+            border-radius: 0 0 45px 45px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "🎀";
+            position: absolute;
+            font-size: 85px;
+            opacity: 0.16;
+            top: 5px;
+            left: 35px;
+            transform: rotate(-15deg);
+        }
+
+        .hero::after {
+            content: "🎀";
+            position: absolute;
+            font-size: 85px;
+            opacity: 0.16;
+            bottom: 5px;
+            right: 35px;
+            transform: rotate(15deg);
+        }
+
+        .hero h1 {
+            font-size: 38px;
+            letter-spacing: 3px;
+            margin-bottom: 12px;
+        }
+
+        .hero p {
+            color: #f0dfcf;
+        }
+
+        .ribbon {
+            display: inline-block;
+            background: #d6b99c;
+            color: #624431;
+            padding: 7px 22px;
+            border-radius: 30px;
+            margin-bottom: 18px;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        /* CONTAINER */
+        .container {
+            max-width: 1050px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        /* PROFILE */
+        .profile {
+            background: #fffdf9;
+            padding: 30px;
+            border-radius: 22px;
+            box-shadow: 0 5px 18px #dfcdbb;
+            text-align: center;
+            margin-bottom: 35px;
+            border: 1px solid #e8d8c8;
+        }
+
+        .profile .bow {
+            font-size: 35px;
+        }
+
+        .profile h2 {
+            color: #805c43;
+            margin-bottom: 15px;
+        }
+
+        .profile p {
+            margin: 7px 0;
+        }
+
+        /* SECTION TITLE */
+        .section-title {
+            text-align: center;
+            color: #76523c;
+            margin: 40px 0 22px;
+            font-size: 25px;
+        }
+
+        /* GRID */
+        .grid {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(230px, 1fr));
+            gap: 22px;
+        }
+
+        /* CARD */
+        .card {
+            background: #fffdf9;
+            padding: 27px;
+            border-radius: 20px;
+            box-shadow: 0 4px 15px #dfcdbb;
+            border-bottom: 5px solid #b18a6c;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 8px 20px #d2bda9;
+        }
+
+        .card .icon {
+            font-size: 32px;
+        }
+
+        .card h3 {
+            color: #805c43;
+            margin: 12px 0;
+        }
+
+        .card p {
+            font-size: 14px;
+            color: #806c5b;
+        }
+
+        /* BUTTON */
+        .card a {
+            display: inline-block;
+            background: #806047;
+            color: white;
+            text-decoration: none;
+            padding: 10px 19px;
+            border-radius: 25px;
+            margin-top: 17px;
+            font-size: 13px;
+            transition: 0.3s;
+        }
+
+        .card a:hover {
+            background: #533a2b;
+        }
+
+        /* ABOUT */
+        .about {
+            background: #e9d9c8;
+            padding: 32px;
+            border-radius: 22px;
+            text-align: center;
+            margin-top: 40px;
+            border: 1px solid #d6c0aa;
+        }
+
+        .about h2 {
+            color: #694a35;
+            margin-bottom: 12px;
+        }
+
+        /* QUOTE */
+        .quote {
+            background: #76533f;
+            color: #fff8ef;
+            padding: 35px;
+            border-radius: 22px;
+            text-align: center;
+            margin-top: 30px;
+        }
+
+        .quote h2 {
+            margin-bottom: 12px;
+        }
+
+        .quote p {
+            color: #f0dfcf;
+            margin: 8px 0;
+        }
+
+        /* BACK BUTTON */
+        .back {
+            text-align: center;
+            margin: 35px 0;
+        }
+
+        .back a {
+            text-decoration: none;
+            background: #b18a6c;
+            color: white;
+            padding: 13px 27px;
+            border-radius: 30px;
+            font-weight: bold;
+        }
+
+        .back a:hover {
+            background: #76533f;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #654735;
+            color: #f7e9da;
+            text-align: center;
+            padding: 25px;
+            margin-top: 45px;
+        }
+
+        footer p {
+            font-size: 13px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 600px) {
+            .hero h1 {
+                font-size: 27px;
+            }
+
+            .container {
+                padding: 14px;
+            }
+
+            .profile {
+                padding: 22px;
+            }
+
+            .section-title {
+                font-size: 21px;
+            }
+        }
+
+    </style>
 </head>
 
 <body>
 
-    <!-- Sidebar Navigasi -->
-    <aside class="sidebar">
-        <div class="brand">
-            <h2>QUEEN</h2>
-            <p>Accounting System</p>
+    <!-- HEADER -->
+    <header class="hero">
+
+        <div class="ribbon">
+            🎀 FINAL PROJECT 🎀
         </div>
 
-        <nav class="navigation" aria-label="Navigasi utama">
-            <a href="#dashboard" class="nav-link active">Dashboard</a>
-            <a href="#produk" class="nav-link">Data Produk</a>
-            <a href="#kategori" class="nav-link">Kategori</a>
-            <a href="#penjualan" class="nav-link">Penjualan</a>
-            <a href="#pembelian" class="nav-link">Pembelian</a>
-            <a href="#persediaan" class="nav-link">Persediaan</a>
-            <a href="#laporan" class="nav-link">Laporan</a>
-        </nav>
+        <h1>QUEEN ACCOUNTING</h1>
 
-        <div class="sidebar-footer">
-            <p>Queen Accounting</p>
-            <small>Versi 1.0</small>
-        </div>
-    </aside>
+        <p>
+            SISTEM INFORMASI PENJUALAN,
+            PERSEDIAAN, DAN AKUNTANSI
+        </p>
 
-    <!-- Konten Utama -->
-    <main class="main-content" id="dashboard">
+        <p>
+            Elegant System • Smart Management • Better Accounting
+        </p>
 
-        <!-- Header -->
-        <header class="topbar">
-            <div>
-                <h1>Dashboard</h1>
-                <p>Selamat datang di Queen Accounting System</p>
-            </div>
+    </header>
 
-            <div class="user-info">
-                <span class="user-avatar">Q</span>
-                <div>
-                    <strong>Administrator</strong>
-                    <small>Admin</small>
-                </div>
-            </div>
-        </header>
+    <main class="container">
 
-        <!-- Ringkasan -->
-        <section class="summary-section" aria-label="Ringkasan aplikasi">
+        <!-- PROFIL MAHASISWA -->
+        <section class="profile">
 
-            <article class="summary-card">
-                <p>Total Produk</p>
-                <h2>120</h2>
-                <span>Produk terdaftar</span>
+            <div class="bow">🎀</div>
+
+            <h2>PROFIL MAHASISWA</h2>
+
+            <p><b>Nama:</b> Queen Noor Latifah</p>
+
+            <p><b>NIM:</b> D040325003</p>
+
+            <p><b>Kelas:</b> 3A</p>
+
+            <p>
+                <b>Program Studi:</b>
+                Sistem Informasi Akuntansi
+            </p>
+
+            <p>
+                <b>Mata Kuliah:</b>
+                Pemrograman Web
+            </p>
+
+        </section>
+
+        <!-- TENTANG APLIKASI -->
+        <h2 class="section-title">
+            🎀 TENTANG APLIKASI
+        </h2>
+
+        <section class="about">
+
+            <h2>Queen Accounting System</h2>
+
+            <p>
+                Queen Accounting merupakan aplikasi berbasis web
+                yang dirancang untuk membantu pengelolaan
+                penjualan, pembelian, persediaan barang,
+                dan pencatatan akuntansi pada usaha tas
+                Local Brand Queen.
+            </p>
+
+        </section>
+
+        <!-- FITUR APLIKASI -->
+        <h2 class="section-title">
+            FITUR UTAMA APLIKASI
+        </h2>
+
+        <section class="grid">
+
+            <article class="card">
+                <div class="icon">👜</div>
+                <h3>Data Produk</h3>
+                <p>
+                    Mengelola informasi produk tas,
+                    kode produk, harga jual,
+                    dan jumlah persediaan.
+                </p>
             </article>
 
-            <article class="summary-card">
-                <p>Total Penjualan</p>
-                <h2>Rp8.500.000</h2>
-                <span>Ringkasan penjualan</span>
+            <article class="card">
+                <div class="icon">🏷️</div>
+                <h3>Kategori</h3>
+                <p>
+                    Mengelompokkan produk berdasarkan
+                    jenis dan kategori tas agar
+                    pengelolaan lebih teratur.
+                </p>
             </article>
 
-            <article class="summary-card">
-                <p>Total Pembelian</p>
-                <h2>Rp4.200.000</h2>
-                <span>Ringkasan pembelian</span>
+            <article class="card">
+                <div class="icon">🛍️</div>
+                <h3>Penjualan</h3>
+                <p>
+                    Membantu pencatatan transaksi
+                    penjualan dan informasi
+                    produk yang terjual.
+                </p>
             </article>
 
-            <article class="summary-card">
-                <p>Stok Menipis</p>
-                <h2>8</h2>
-                <span>Produk perlu diperiksa</span>
+            <article class="card">
+                <div class="icon">📦</div>
+                <h3>Pembelian</h3>
+                <p>
+                    Mencatat pembelian barang
+                    untuk membantu pengelolaan
+                    persediaan produk.
+                </p>
+            </article>
+
+            <article class="card">
+                <div class="icon">📊</div>
+                <h3>Persediaan</h3>
+                <p>
+                    Memantau jumlah stok barang
+                    dan membantu mengetahui
+                    produk yang hampir habis.
+                </p>
+            </article>
+
+            <article class="card">
+                <div class="icon">📒</div>
+                <h3>Laporan Akuntansi</h3>
+                <p>
+                    Membantu penyajian informasi
+                    transaksi dan laporan keuangan
+                    usaha secara terstruktur.
+                </p>
             </article>
 
         </section>
 
-        <!-- Data Produk -->
-        <section class="content-card" id="produk">
+        <!-- HASIL PEMBELAJARAN -->
+        <h2 class="section-title">
+            HASIL PEMBELAJARAN
+        </h2>
 
-            <div class="section-heading">
-                <div>
-                    <h2>Data Produk</h2>
-                    <p>Daftar produk tas Local Brand Queen</p>
-                </div>
+        <section class="grid">
 
-                <button type="button" class="btn-primary"
-                        onclick="document.getElementById('form-produk').hidden = false">
-                    + Tambah Produk
-                </button>
-            </div>
+            <article class="card">
+                <div class="icon">💻</div>
+                <h3>HTML</h3>
+                <p>
+                    Membangun struktur halaman web
+                    menggunakan elemen HTML
+                    yang terorganisasi.
+                </p>
+            </article>
 
-            <!-- Form Tambah Produk -->
-            <form id="form-produk" class="product-form" hidden>
-                <h3>Tambah Produk</h3>
+            <article class="card">
+                <div class="icon">🎨</div>
+                <h3>CSS</h3>
+                <p>
+                    Mengatur tampilan website
+                    menggunakan warna, layout,
+                    dan desain responsif.
+                </p>
+            </article>
 
-                <div class="form-grid">
-                    <div class="form-group">
-                        <label for="kode">Kode Produk</label>
-                        <input type="text" id="kode" name="product_code"
-                               placeholder="Contoh: QN001" required>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="nama">Nama Produk</label>
-                        <input type="text" id="nama" name="product_name"
-                               placeholder="Nama tas" required>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="harga">Harga Jual</label>
-                        <input type="number" id="harga" name="selling_price"
-                               min="0" step="0.01" required>
-                    </div>
-
-                    <div class="form-group">
-                        <label for="stok">Jumlah Stok</label>
-                        <input type="number" id="stok" name="current_stock"
-                               min="0" required>
-                    </div>
-                </div>
-
-                <div class="form-actions">
-                    <button type="submit" class="btn-primary">Simpan</button>
-                    <button type="button" class="btn-secondary"
-                            onclick="document.getElementById('form-produk').hidden = true">
-                        Batal
-                    </button>
-                </div>
-            </form>
-
-            <!-- Pencarian Produk -->
-            <div class="table-tools">
-                <label for="search">Cari Produk:</label>
-                <input type="search" id="search"
-                       placeholder="Masukkan nama produk...">
-            </div>
-
-            <!-- Tabel Produk -->
-            <div class="table-wrapper">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>No.</th>
-                            <th>Kode Produk</th>
-                            <th>Nama Produk</th>
-                            <th>Harga Jual</th>
-                            <th>Stok</th>
-                            <th>Status</th>
-                            <th>Aksi</th>
-                        </tr>
-                    </thead>
-
-                    <tbody>
-                        <tr>
-                            <td>1</td>
-                            <td>QN001</td>
-                            <td>Tas Selempang</td>
-                            <td>Rp150.000</td>
-                            <td>25</td>
-                            <td><span class="status available">Tersedia</span></td>
-                            <td class="action-buttons">
-                                <button type="button" class="btn-edit">Edit</button>
-                                <button type="button" class="btn-delete">Hapus</button>
-                            </td>
-                        </tr>
-
-                        <tr>
-                            <td>2</td>
-                            <td>QN002</td>
-                            <td>Tas Handbag</td>
-                            <td>Rp200.000</td>
-                            <td>12</td>
-                            <td><span class="status available">Tersedia</span></td>
-                            <td class="action-buttons">
-                                <button type="button" class="btn-edit">Edit</button>
-                                <button type="button" class="btn-delete">Hapus</button>
-                            </td>
-                        </tr>
-
-                        <tr>
-                            <td>3</td>
-                            <td>QN003</td>
-                            <td>Tas Mini</td>
-                            <td>Rp125.000</td>
-                            <td>3</td>
-                            <td><span class="status low-stock">Stok Menipis</span></td>
-                            <td class="action-buttons">
-                                <button type="button" class="btn-edit">Edit</button>
-                                <button type="button" class="btn-delete">Hapus</button>
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
+            <article class="card">
+                <div class="icon">⚙️</div>
+                <h3>Database</h3>
+                <p>
+                    Mengelola data aplikasi
+                    menggunakan basis data
+                    yang terstruktur.
+                </p>
+            </article>
 
         </section>
 
-        <!-- Informasi Status -->
-        <footer class="footer">
-            <p>&copy; 2026 Queen Accounting. All Rights Reserved.</p>
-        </footer>
+        <!-- PENUTUP -->
+        <section class="quote">
+
+            <h2>THANK YOU 🎀</h2>
+
+            <p>
+                "Small Steps Create Beautiful Achievements."
+            </p>
+
+            <p>
+                Terima kasih telah mengunjungi
+                halaman Final Project Queen Accounting.
+            </p>
+
+            <p>
+                Keep Learning and Keep Growing 🤎
+            </p>
+
+        </section>
+
+        <!-- TOMBOL KEMBALI -->
+        <div class="back">
+
+            <a href="index.html">
+                ← Buka Aplikasi Queen Accounting
+            </a>
+
+        </div>
 
     </main>
 
+    <!-- FOOTER -->
+    <footer>
+
+        <p>QUEEN ACCOUNTING © 2026</p>
+
+        <p>Final Project Pemrograman Web</p>
+
+        <p>Designed with Love 🤎🎀</p>
+
+    </footer>
+
 </body>
 </html>
+```

@@ -1,0 +1,214 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Queen Accounting - Sistem Informasi Penjualan, Persediaan, dan Akuntansi Tas">
+    <title>Queen Accounting | Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Sidebar Navigasi -->
+    <aside class="sidebar">
+        <div class="brand">
+            <h2>QUEEN</h2>
+            <p>Accounting System</p>
+        </div>
+
+        <nav class="navigation" aria-label="Navigasi utama">
+            <a href="#dashboard" class="nav-link active">Dashboard</a>
+            <a href="#produk" class="nav-link">Data Produk</a>
+            <a href="#kategori" class="nav-link">Kategori</a>
+            <a href="#penjualan" class="nav-link">Penjualan</a>
+            <a href="#pembelian" class="nav-link">Pembelian</a>
+            <a href="#persediaan" class="nav-link">Persediaan</a>
+            <a href="#laporan" class="nav-link">Laporan</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <p>Queen Accounting</p>
+            <small>Versi 1.0</small>
+        </div>
+    </aside>
+
+    <!-- Konten Utama -->
+    <main class="main-content" id="dashboard">
+
+        <!-- Header -->
+        <header class="topbar">
+            <div>
+                <h1>Dashboard</h1>
+                <p>Selamat datang di Queen Accounting System</p>
+            </div>
+
+            <div class="user-info">
+                <span class="user-avatar">Q</span>
+                <div>
+                    <strong>Administrator</strong>
+                    <small>Admin</small>
+                </div>
+            </div>
+        </header>
+
+        <!-- Ringkasan -->
+        <section class="summary-section" aria-label="Ringkasan aplikasi">
+
+            <article class="summary-card">
+                <p>Total Produk</p>
+                <h2>120</h2>
+                <span>Produk terdaftar</span>
+            </article>
+
+            <article class="summary-card">
+                <p>Total Penjualan</p>
+                <h2>Rp8.500.000</h2>
+                <span>Ringkasan penjualan</span>
+            </article>
+
+            <article class="summary-card">
+                <p>Total Pembelian</p>
+                <h2>Rp4.200.000</h2>
+                <span>Ringkasan pembelian</span>
+            </article>
+
+            <article class="summary-card">
+                <p>Stok Menipis</p>
+                <h2>8</h2>
+                <span>Produk perlu diperiksa</span>
+            </article>
+
+        </section>
+
+        <!-- Data Produk -->
+        <section class="content-card" id="produk">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Data Produk</h2>
+                    <p>Daftar produk tas Local Brand Queen</p>
+                </div>
+
+                <button type="button" class="btn-primary"
+                        onclick="document.getElementById('form-produk').hidden = false">
+                    + Tambah Produk
+                </button>
+            </div>
+
+            <!-- Form Tambah Produk -->
+            <form id="form-produk" class="product-form" hidden>
+                <h3>Tambah Produk</h3>
+
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="kode">Kode Produk</label>
+                        <input type="text" id="kode" name="product_code"
+                               placeholder="Contoh: QN001" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="nama">Nama Produk</label>
+                        <input type="text" id="nama" name="product_name"
+                               placeholder="Nama tas" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="harga">Harga Jual</label>
+                        <input type="number" id="harga" name="selling_price"
+                               min="0" step="0.01" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="stok">Jumlah Stok</label>
+                        <input type="number" id="stok" name="current_stock"
+                               min="0" required>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary">Simpan</button>
+                    <button type="button" class="btn-secondary"
+                            onclick="document.getElementById('form-produk').hidden = true">
+                        Batal
+                    </button>
+                </div>
+            </form>
+
+            <!-- Pencarian Produk -->
+            <div class="table-tools">
+                <label for="search">Cari Produk:</label>
+                <input type="search" id="search"
+                       placeholder="Masukkan nama produk...">
+            </div>
+
+            <!-- Tabel Produk -->
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>No.</th>
+                            <th>Kode Produk</th>
+                            <th>Nama Produk</th>
+                            <th>Harga Jual</th>
+                            <th>Stok</th>
+                            <th>Status</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>QN001</td>
+                            <td>Tas Selempang</td>
+                            <td>Rp150.000</td>
+                            <td>25</td>
+                            <td><span class="status available">Tersedia</span></td>
+                            <td class="action-buttons">
+                                <button type="button" class="btn-edit">Edit</button>
+                                <button type="button" class="btn-delete">Hapus</button>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>2</td>
+                            <td>QN002</td>
+                            <td>Tas Handbag</td>
+                            <td>Rp200.000</td>
+                            <td>12</td>
+                            <td><span class="status available">Tersedia</span></td>
+                            <td class="action-buttons">
+                                <button type="button" class="btn-edit">Edit</button>
+                                <button type="button" class="btn-delete">Hapus</button>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <td>3</td>
+                            <td>QN003</td>
+                            <td>Tas Mini</td>
+                            <td>Rp125.000</td>
+                            <td>3</td>
+                            <td><span class="status low-stock">Stok Menipis</span></td>
+                            <td class="action-buttons">
+                                <button type="button" class="btn-edit">Edit</button>
+                                <button type="button" class="btn-delete">Hapus</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+        <!-- Informasi Status -->
+        <footer class="footer">
+            <p>&copy; 2026 Queen Accounting. All Rights Reserved.</p>
+        </footer>
+
+    </main>
+
+</body>
+</html>
